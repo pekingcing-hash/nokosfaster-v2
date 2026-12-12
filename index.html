@@ -2,128 +2,113 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOKOSKILAT - Verifikasi Tanpa Ribet</title>
+<title>NOKOS - Beli Nomor Virtual OTP</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 body{background:#0e1216;color:#e2e8f0;padding-bottom:95px}
 .top{position:sticky;top:0;z-index:20;background:#0e1216;border-bottom:1px solid #1e293b;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:17px;letter-spacing:-.3px}.logo span{color:#7dd3fc;font-weight:400;font-size:11px;display:block;letter-spacing:.5px}
-.infoBar{margin:12px 16px 0;background:#141a22;border:1px solid #243044;border-radius:12px;padding:10px 12px;font-size:12px;display:flex;justify-content:space-between;align-items:center}
-.infoBar b{background:#1e293b;padding:3px 8px;border-radius:100px;font-size:10px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.3px}.logo span{color:#7dd3fc;font-weight:400;font-size:11px;display:block;letter-spacing:.5px}
 .card{margin:12px 16px 0;background:#141a22;border:1px solid #243044;border-radius:16px;padding:16px}
 .card h3{font-size:15px}.card p{font-size:12px;color:#94a3b8;line-height:1.5;margin-top:4px}
-.hero h1{font-size:23px;line-height:1.25;letter-spacing:-.5px;margin:14px 16px 4px}.hero p{font-size:12px;color:#94a3b8;margin:0 16px}
+.hero h1{font-size:24px;line-height:1.25;margin:14px 16px 4px}.hero p{font-size:12px;color:#94a3b8;margin:0 16px}
 .hero small{font-size:10px;letter-spacing:1.5px;color:#64748b;display:block;margin:14px 16px 0}
 .saldoBig{font-size:28px;font-weight:800;margin-top:8px}
 .rowBtn{display:flex;gap:8px;margin-top:14px}.btn{flex:1;padding:11px;border-radius:12px;font-weight:700;font-size:13px;border:none;cursor:pointer;text-align:center}.btnWhite{background:#f1f5f9;color:#0f172a}.btnDark{background:#1e293b;color:#fff;border:1px solid #334155}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .mini{background:#0e1216;border:1px solid #243044;border-radius:12px;padding:12px}.mini b{font-size:20px}.mini small{color:#94a3b8;font-size:11px;display:block}
 .radar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.radar span{background:#1e293b;border:1px solid #334155;padding:5px 9px;border-radius:100px;font-size:11px}.radar .on{background:#0f2a2a;border-color:#155e4a;color:#5eead4}
-.badge{display:inline-block;background:#1e293b;border:1px solid #334155;padding:4px 9px;border-radius:100px;font-size:11px;margin-top:8px}
 .btnMain{width:100%;background:#f1f5f9;color:#0f172a;padding:12px;border-radius:12px;font-weight:800;border:none;margin-top:12px;cursor:pointer}
 .btnBlue{width:100%;background:#38bdf8;color:#082f49;padding:12px;border-radius:12px;font-weight:800;border:none;margin-top:12px;cursor:pointer}
-.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.stat{background:#0e1216;border:1px solid #243044;border-radius:12px;padding:12px}.stat b{font-size:16px}
-.leader{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1e293b;font-size:13px}.leader:last-child{border:none}.rank{width:26px;height:26px;background:#1e293b;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-right:8px}
 .appGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.app{background:#0e1216;border:1px solid #243044;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;font-size:12px}.app.active{border-color:#f1f5f9;background:#1e293b}.app img{width:32px;height:32px;object-fit:contain;display:block;margin:0 auto 6px;border-radius:8px;background:#fff;padding:2px}
 select,input{width:100%;background:#0e1216;border:1px solid #334155;color:#fff;padding:12px;border-radius:12px;margin-top:8px;outline:none}
 .server{border:1px solid #243044;border-radius:14px;padding:13px;margin-top:10px;cursor:pointer}.server.active{border-color:#f1f5f9;background:#1e293b}.server small{color:#94a3b8;font-size:11px;line-height:1.4;display:block}.server .tag{font-size:10px;background:#1e293b;border:1px solid #334155;padding:3px 8px;border-radius:100px}
 .otpBox{background:#0e1216;border:1px solid #243044;border-radius:14px;padding:14px;margin-top:12px}.otpBig{font-size:32px;font-weight:800;letter-spacing:4px;text-align:center;margin:8px 0}
 .nomGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.nom{background:#0e1216;border:1px solid #334155;border-radius:12px;padding:12px;text-align:center;cursor:pointer;font-size:13px}.nom.active{border-color:#f1f5f9;background:#1e293b}.nom small{color:#5eead4;display:block;font-size:11px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#11161c;border-top:1px solid #243044;display:flex;justify-content:space-around;padding:10px 0 16px;z-index:20}.nav button{background:none;border:none;color:#94a3b8;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button.active{color:#fff}.nav .mid{background:#f1f5f9;color:#000;width:52px;height:52px;border-radius:50%;margin-top:-28px;font-size:18px;font-weight:800;border:3px solid #0e1216;display:flex;align-items:center;justify-content:center}.nav img{width:22px;height:22px;object-fit:contain}.nav .mid img{width:26px;height:26px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#11161c;border-top:1px solid #243044;display:flex;justify-content:space-around;padding:10px 0 16px;z-index:20}.nav button{background:none;border:none;color:#94a3b8;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button.active{color:#fff}.nav .mid{background:#f1f5f9;width:52px;height:52px;border-radius:50%;margin-top:-28px;border:3px solid #0e1216;display:flex;align-items:center;justify-content:center}.nav img{width:22px;height:22px;object-fit:contain}.nav .mid img{width:26px;height:26px}
 .hidden{display:none}.helpMsg{background:#0e1216;border:1px solid #243044;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;color:#cbd5e1;margin-bottom:10px}.chip{display:inline-block;background:#1e293b;border:1px solid #334155;padding:6px 11px;border-radius:100px;font-size:12px;margin:4px 4px 0 0;cursor:pointer}.empty{text-align:center;color:#64748b;padding:28px 10px;font-size:13px}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:280px;background:#11161c;border-right:1px solid #243044;z-index:50;padding:18px;transform:translateX(-100%);transition:.25s}.drawer.open{transform:none}.drawer h4{font-size:11px;letter-spacing:1px;color:#64748b;margin:18px 0 8px}.drawer a{display:flex;gap:10px;padding:10px;border-radius:10px;font-size:14px}.drawer a.active{background:#1e293b}.drawer a img{width:20px;height:20px;object-fit:contain}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none}.overlay.show{display:block}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:280px;background:#11161c;border-right:1px solid #243044;z-index:50;padding:18px;transform:translateX(-100%);transition:.25s}.drawer.open{transform:none}.drawer h4{font-size:11px;letter-spacing:1px;color:#64748b;margin:18px 0 8px}.drawer a{display:flex;gap:10px;padding:10px;border-radius:10px;font-size:14px;color:#fff;text-decoration:none}.drawer a.active{background:#1e293b}.drawer a img{width:20px;height:20px;object-fit:contain}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none}.overlay.show{display:block}
+.badge{display:inline-block;background:#1e293b;border:1px solid #334155;padding:4px 9px;border-radius:100px;font-size:11px;margin-top:8px}
 </style>
 </head>
 <body>
 
-<div class="top"><div style="display:flex;gap:10px;align-items:center"><button onclick="toggleDrawer(true)" style="background:none;border:none;color:#fff;font-size:18px">☰</button><div class="logo">NOKOSKILAT<span>VERIFIKASI TANPA RIBET</span></div></div><div style="font-size:13px">👁️ Rp <span id="saldoTop">6.800</span> &nbsp; 🔔 <span style="background:#1e293b;padding:3px 7px;border-radius:100px;font-size:11px">P</span></div></div>
+<div class="top"><div style="display:flex;gap:10px;align-items:center"><button onclick="toggleDrawer(true)" style="background:none;border:none;color:#fff;font-size:18px">☰</button><div class="logo">NOKOS<span>VERIFIKASI TANPA RIBET</span></div></div><div style="font-size:13px">Saldo: Rp <span id="saldoTop">0</span></div></div>
 
-<div class="infoBar"><span><b>INFO</b> Halo semuanya!</span><span>→</span></div>
-<div class="infoBar"><span>✈️ LAYANAN OTP - Verifikasi Lebih Mudah</span><span>→</span></div>
-<div class="infoBar"><span>📢 NOKOSKILAT - Solusi 24 Jam</span><span>→</span></div>
-
+<!-- HOME -->
 <div id="page-home">
-<div class="hero"><small>RUANG MEMBER / NOKOSKILAT</small><h1>Halo, pekingcing! Siap verifikasi akun hari ini?</h1><p>Pusat nomor virtual multi-server terlengkap dan tercepat untuk semua aplikasi favoritmu.</p></div>
-<div class="card"><small style="color:#94a3b8">SALDO AKTIF &nbsp; <span style="color:#5eead4">● Aman</span></small><div class="saldoBig">Rp <span id="saldo">6.800</span></div><p>Siap digunakan untuk semua layanan verifikasi</p><div class="rowBtn"><button class="btn btnWhite" onclick="go('deposit')">+ Top Up</button><button class="btn btnDark" onclick="go('sms')">SMS</button><button class="btn btnDark" onclick="go('riwayat')">Riwayat</button></div></div>
-<div class="card"><div style="display:flex;gap:10px"><div class="mini" style="flex:1"><small>ORDER HARI INI</small><b>1</b><small>6 OTP berhasil total</small></div><div class="mini" style="flex:1.2"><small>RADAR SERVER</small><div class="radar"><span class="on">S1 ●</span><span class="on">S2 ●</span><span class="on">S3 ●</span><span class="on">S4 ●</span><span class="on">S5 ●</span></div><small>5/5 server online</small></div></div></div>
-<div class="card"><h3>Claim Bonus New Top Up 10%</h3><p>Top up pertama dalam 6 jam setelah daftar, bonus langsung masuk otomatis. Hanya 1x untuk pengguna baru.</p><p style="margin-top:8px">Contoh: Top up Rp 100.000 → dapat bonus Rp 10.000 + bonus nominal spesial Rp 5.000</p><span class="badge">⏳ Cooldown: 05:08:56</span><button class="btnMain" onclick="go('deposit')">Klaim Sekarang - Top Up</button></div>
-<div class="card"><h3>Status Layanan <span style="float:right;font-size:11px;color:#94a3b8">diperbarui otomatis</span></h3><div class="statGrid"><div class="stat"><small>Realtime</small><b style="color:#5eead4">● Online</b></div><div class="stat"><small>API Provider</small><b style="color:#5eead4">● Online</b></div><div class="stat"><small>Database</small><b style="color:#5eead4">● Online</b></div><div class="stat"><small>Order Aktif</small><b>1</b><small>Menunggu OTP</small></div></div></div>
-<div class="card"><h3>🏆 Papan Live <span style="font-size:11px;background:#1e293b;padding:3px 8px;border-radius:100px">LIVE</span></h3><p>Peringkat deposit terbanyak minggu ini.</p><div style="display:flex;gap:8px;margin-top:12px"><div style="flex:1;background:#1e293b;border-radius:12px;padding:10px;text-align:center"><small>Juara 1</small><br><b>Rp 50.000</b></div><div style="flex:1;background:#1e293b;border-radius:12px;padding:10px;text-align:center"><small>Juara 2</small><br><b>Rp 30.000</b></div><div style="flex:1;background:#1e293b;border-radius:12px;padding:10px;text-align:center"><small>Juara 3</small><br><b>Rp 20.000</b></div></div><div style="margin-top:10px"><div class="leader"><span><span class="rank">1</span> Dini Y***</span><b>Rp 250.000</b></div><div class="leader"><span><span class="rank">2</span> Viki ***</span><b>Rp 133.000</b></div><div class="leader"><span><span class="rank">3</span> Melisa T***</span><b>Rp 129.000</b></div></div></div>
-<div class="card"><h3>Recent Orders</h3><div class="otpBox"><div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8"><span>PESANAN AKTIF (1)</span><span style="color:#5eead4">● OTP MASUK</span></div><div style="margin-top:10px;font-size:16px;font-weight:700">6285787956978</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn btnDark" style="flex:1">📋 Salin +62</button><button class="btn btnDark" style="flex:1">📋 Salin 08xx</button></div><div style="font-size:12px;color:#94a3b8;margin-top:10px">Telegram • Dibuat 27 Nov, 14:52</div><div class="otpBig">96966</div><button class="btnMain">Salin Kode Angka</button><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btnDark">Batalkan Pesanan</button><button class="btn btnWhite">Selesai ✓</button></div></div></div>
-<div class="card"><h3>Akses Cepat</h3><div class="grid2"><div class="mini" onclick="go('sms')" style="cursor:pointer"><b style="font-size:14px">Beli OTP SMS</b><small>Order nomor baru</small></div><div class="mini" onclick="go('sms')" style="cursor:pointer"><b style="font-size:14px">SMS Masuk</b><small>1 aktif</small></div><div class="mini" onclick="go('deposit')" style="cursor:pointer"><b style="font-size:14px">Isi Saldo QRIS</b><small>Top up cepat</small></div><div class="mini" onclick="go('riwayat')" style="cursor:pointer"><b style="font-size:14px">Riwayat</b><small>6 OTP berhasil</small></div></div><div style="margin-top:12px;background:#1e293b;border-radius:12px;padding:12px"><b>Bot Telegram Resmi</b><p style="font-size:12px">Order nomor, top up saldo, dan terima kode OTP langsung di Telegram</p><button class="btnBlue" onclick="alert('Buka Bot Telegram: @NokosKilatBot')">Buka Bot Telegram →</button></div></div>
+<div class="hero"><small>RUANG MEMBER</small><h1>Halo! Siap verifikasi akun hari ini?</h1><p>Pusat nomor virtual multi-server terlengkap dan tercepat.</p></div>
+<div class="card"><small style="color:#94a3b8">SALDO AKTIF &nbsp; <span style="color:#5eead4">● Aman</span></small><div class="saldoBig">Rp <span id="saldo">0</span></div><p>Top up dulu sebelum beli nomor</p><div class="rowBtn"><button class="btn btnWhite" onclick="go('deposit')">+ Top Up</button><button class="btn btnDark" onclick="go('sms')">Beli Nomor</button><button class="btn btnDark" onclick="go('riwayat')">Riwayat</button></div></div>
+<div class="card"><div style="display:flex;gap:10px"><div class="mini" style="flex:1"><small>ORDER HARI INI</small><b id="orderToday">0</b><small>OTP berhasil total</small></div><div class="mini" style="flex:1.2"><small>RADAR SERVER - 5SIM</small><div class="radar"><span class="on" id="radar5sim">5SIM ●</span><span>Backup ●</span></div><small id="radarText">Cek status 5sim...</small></div></div></div>
+<div class="card"><h3>Claim Bonus New Top Up 10%</h3><p>Top up pertama dalam 6 jam setelah daftar, bonus langsung masuk otomatis.</p><span class="badge">⏳ Cooldown: 05:08:56</span><button class="btnMain" onclick="go('deposit')">Klaim Sekarang - Top Up</button></div>
+<div class="card"><h3>Recent Orders</h3><div id="recentOrders"><div class="empty">Belum ada order.<br>Beli nomor pertama kamu sekarang!</div></div><button class="btnMain" onclick="go('sms')">Beli Nomor Sekarang →</button></div>
 </div>
 
+<!-- BELI -->
 <div id="page-sms" class="hidden">
-<div class="card"><h3>Katalog SMS</h3><p>Pilih server sesuai kebutuhanmu</p><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btnWhite">Member</button><button class="btn btnDark">Developer API</button></div></div>
+<div class="card"><h3>Katalog SMS - Live dari 5sim</h3><p>Harga REAL dari 5sim, bukan harga bohong. Untung lu udah dihitung otomatis.</p></div>
 <div class="card"><h3>Pilih Server</h3>
-<div class="server active" onclick="pickServer(this,3150,'Server 1')"><b>Server 1 - Paling Ekonomis</b> <span class="tag">TERLARIS</span><small>Harga termurah & stok lokal melimpah. Solusi terbaik untuk kebutuhan massal & ternak akun.</small><div style="margin-top:8px;font-size:13px">Tarif hemat • Stok 4.884</div></div>
-<div class="server" onclick="pickServer(this,4300,'Server 2')"><b>Server 2 - Hemat & Kilat</b> <span class="tag">RESPON KILAT</span><small>Tarif terjangkau dengan alur pengiriman kode seketika. Solusi efisien untuk kebutuhan verifikasi harian.</small><div style="margin-top:8px;font-size:13px">Hemat & instan • Stok 6.725</div></div>
-<div class="server" onclick="pickServer(this,5600,'Server 3')"><b>Server 3 - Premium</b> <span class="tag">PREMIUM</span><small>Multi-supplier terintegrasi untuk keberhasilan OTP tertinggi. Untuk verifikasi akun utama.</small><div style="margin-top:8px;font-size:13px">Akurasi tinggi • Stok 2.182</div></div>
-<div class="server" onclick="pickServer(this,2800,'Server 4')"><b>Server 4 - Termurah</b> <span class="tag">TERMURAH</span><small>Termurah dari semua server. Tarif hemat dengan pool kartu seluruh operator.</small><div style="margin-top:8px;font-size:13px">Paling murah • Stok 3.410</div></div>
-<div class="server" onclick="pickServer(this,6200,'Server 5')"><b>Server 5 - Jangkauan Global</b> <span class="tag">GLOBAL</span><small>Layanan dengan stok global dan pembaruan tercepat. Pilihan operator lengkap.</small><div style="margin-top:8px;font-size:13px">Global • Stok 8.120</div></div>
+<div class="server active" onclick="pickServer(this,'5sim','indonesia','whatsapp')"><b>Server 1 - 5sim Ekonomis</b> <span class="tag">TERLARIS</span><small>Stok dari 5sim. Paling murah, cocok buat ternak akun.</small><div style="margin-top:8px;font-size:13px">Harga: <b id="hargaServer1">Loading...</b></div></div>
+<div class="server" onclick="pickServer(this,'5sim','indonesia','whatsapp')"><b>Server 2 - 5sim Premium</b> <span class="tag">PREMIUM</span><small>Operator lain dari 5sim, success rate lebih tinggi.</small><div style="margin-top:8px;font-size:13px">Harga: <b>Lihat di bawah</b></div></div>
 </div>
 <div class="card"><h3>Beli Nomor - <span id="serverName">Server 1</span></h3>
 <label style="font-size:13px">Pilih Aplikasi</label>
 <div class="appGrid">
-<div class="app active" onclick="pickApp(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">WhatsApp</div>
-<div class="app" onclick="pickApp(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg">Telegram</div>
-<div class="app" onclick="pickApp(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg">Facebook</div>
-<div class="app" onclick="pickApp(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/TikTok_logo.svg">TikTok</div>
-<div class="app" onclick="pickApp(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_DANA.png">Dana</div>
-<div class="app" onclick="pickApp(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png">Instagram</div>
-<div class="app" onclick="pickApp(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Google_G_logo.svg">Google</div>
-<div class="app" onclick="pickApp(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg">Spotify</div>
-<div class="app" onclick="pickApp(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Shopee.svg">Shopee</div>
-<div class="app" onclick="pickApp(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg">Twitter / X</div>
-<div class="app" onclick="pickApp(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg">YouTube</div>
-<div class="app" onclick="pickApp(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Microsoft_Edge_logo_%282019%29.png">Microsoft</div>
+<div class="app active" onclick="pickApp(this,'whatsapp')"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">WhatsApp</div>
+<div class="app" onclick="pickApp(this,'telegram')"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg">Telegram</div>
+<div class="app" onclick="pickApp(this,'facebook')"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg">Facebook</div>
+<div class="app" onclick="pickApp(this,'tiktok')"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/TikTok_logo.svg">TikTok</div>
+<div class="app" onclick="pickApp(this,'google')"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Google_G_logo.svg">Google</div>
+<div class="app" onclick="pickApp(this,'instagram')"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png">Instagram</div>
 </div>
 <label style="font-size:13px;display:block;margin-top:14px">Negara</label>
-<select id="negara"><option>🇮🇩 Indonesia</option><option>🇺🇸 United States</option><option>🇬🇧 United Kingdom</option><option>🇲🇾 Malaysia</option><option>🇧🇷 Brazil</option></select>
-<label style="font-size:13px;display:block;margin-top:14px">Operator</label>
-<select><option>Operator apa saja (Rekomendasi)</option><option>Telkomsel</option><option>Indosat</option><option>XL / Axis</option><option>Tri</option></select>
+<select id="negara" onchange="cekHarga5sim()"><option value="indonesia">🇮🇩 Indonesia</option><option value="usa">🇺🇸 USA</option><option value="russia">🇷🇺 Russia</option><option value="vietnam">🇻🇳 Vietnam</option><option value="brazil">🇧🇷 Brazil</option><option value="malaysia">🇲🇾 Malaysia</option></select>
 <div style="margin-top:14px;background:#0e1216;border:1px solid #243044;border-radius:12px;padding:12px">
-<div style="display:flex;justify-content:space-between;font-size:13px"><span>WhatsApp - Indonesia</span><span style="color:#5eead4">REKOMENDASI</span></div>
-<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:8px"><span>Stok 6.725</span><b id="hargaTampil">Rp 3.150</b></div>
-<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:6px"><span>Server</span><span id="serverTampil">Server 1</span></div>
-<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:6px"><span>Saldo Anda</span><span>Rp 6.800</span></div>
+<div style="display:flex;justify-content:space-between;font-size:13px"><span id="appLabel">WhatsApp - Indonesia</span><span style="color:#5eead4">LIVE 5SIM</span></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:8px"><span>Harga Beli (5sim)</span><span id="hargaModal">-</span></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:6px"><span>Harga Jual (ke user)</span><b id="hargaTampil">Rp 0</b></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:6px"><span>Untung Lu</span><span style="color:#5eead4" id="untungLabel">Rp 0</span></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:6px"><span>Saldo Anda</span><span>Rp <span class="saldoTxt">0</span></span></div>
 </div>
-<div style="margin-top:10px;font-size:12px;color:#94a3b8">🛡️ Jaminan Saldo Aman: Saldo otomatis kembali 100% jika SMS tidak masuk sampai batas waktu berakhir.</div>
-<button class="btnBlue" onclick="beliNomor()">Beli Nomor Sekarang →</button>
+<div style="margin-top:10px;font-size:12px;color:#94a3b8">🛡️ Auto-refund: Kalo OTP gak masuk, saldo balik otomatis dari 5sim.</div>
+<button class="btnBlue" id="btnBeli" onclick="beliNomorReal()">Beli Nomor Sekarang →</button>
+<div id="hasilBeli"></div>
 </div>
 </div>
 
+<!-- DEPOSIT -->
 <div id="page-deposit" class="hidden">
-<div class="card"><h3>Deposit Saldo</h3><p>GoPay manual menjadi metode utama sementara. Kirim bukti transfer, saldo masuk setelah dikonfirmasi admin.</p>
-<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btnWhite">GoPay<br><small>Manual • Utama</small></button><button class="btn btnDark">QRIS<br><small>Offline</small></button><button class="btn btnDark">Kripto<br><small>USDT, USDC, TRX</small></button></div>
-<div style="margin-top:14px;background:#0e1216;border:1px solid #243044;border-radius:12px;padding:14px"><b>Deposit Manual GoPay</b><p>Transfer ke nomor di bawah, lalu kirim bukti transfer.</p><div style="display:flex;gap:8px;margin-top:10px"><input value="08968460880" readonly><button class="btn btnWhite" style="flex:0 0 90px" onclick="alert('Nomor GoPay tersalin!')">Salin</button></div><label style="font-size:13px;display:block;margin-top:12px">Nominal transfer (Rp)</label><input value="25000" type="number"><small style="color:#94a3b8">Minimal Rp 10.000. Saldo masuk sesuai nominal ini.</small></div>
-<label style="font-size:13px;display:block;margin-top:14px">Atau Pilih Nominal Cepat (QRIS)</label>
-<div class="nomGrid"><div class="nom active" onclick="pickNom(this,20000)">Rp 20.000</div><div class="nom" onclick="pickNom(this,50000)">Rp 50.000</div><div class="nom" onclick="pickNom(this,100000)">Rp 100.000<small>Bonus 5%</small></div><div class="nom" onclick="pickNom(this,300000)">Rp 300.000<small>Bonus 10%</small></div><div class="nom" onclick="pickNom(this,500000)">Rp 500.000<small>Bonus 15%</small></div><div class="nom" onclick="pickNom(this,1000000)">Rp 1.000.000<small>Bonus 20%</small></div></div>
+<div class="card"><h3>Deposit Saldo</h3><p>Top up via GoPay manual. Kirim bukti, admin cek, saldo masuk.</p>
+<div style="margin-top:14px;background:#0e1216;border:1px solid #243044;border-radius:12px;padding:14px"><b>Deposit Manual GoPay</b><p>Transfer ke nomor di bawah, lalu kirim bukti.</p><div style="display:flex;gap:8px;margin-top:10px"><input value="08968460880" readonly><button class="btn btnWhite" style="flex:0 0 90px" onclick="alert('Nomor GoPay tersalin!')">Salin</button></div><label style="font-size:13px;display:block;margin-top:12px">Nominal transfer (Rp)</label><input value="25000" type="number" id="nomTransfer"></div>
+<label style="font-size:13px;display:block;margin-top:14px">Atau Pilih Nominal Cepat</label>
+<div class="nomGrid"><div class="nom active" onclick="pickNom(this,20000)">Rp 20.000</div><div class="nom" onclick="pickNom(this,50000)">Rp 50.000</div><div class="nom" onclick="pickNom(this,100000)">Rp 100.000<small>Bonus 5%</small></div><div class="nom" onclick="pickNom(this,300000)">Rp 300.000<small>Bonus 10%</small></div></div>
 <div style="display:flex;justify-content:space-between;margin-top:14px;font-weight:800"><span>Total Bayar</span><span id="totalBayar">Rp 20.000</span></div>
-<button class="btnBlue" onclick="alert('Kirim bukti transfer GoPay ke WA Admin 0857-2201-3737 ya!')">Kirim Bukti Transfer →</button>
+<button class="btnBlue" onclick="kirimDeposit()">Kirim Bukti Transfer →</button>
+<p style="font-size:11px;color:#94a3b8;margin-top:8px">Nanti admin dapet notif di Telegram kalo ada deposit masuk.</p>
 </div>
 </div>
 
+<!-- RIWAYAT -->
 <div id="page-riwayat" class="hidden">
-<div class="card"><h3>Riwayat Pesanan</h3><p>Lihat seluruh aktivitas pemesanan nomor virtual dan status transaksi Anda.</p><div style="display:flex;gap:10px;margin-top:12px"><div class="mini" style="flex:1"><b>6</b><small>Total berhasil</small></div><div class="mini" style="flex:1"><b>1</b><small>Berhasil hari ini</small></div><div class="mini" style="flex:1"><b>0</b><small>Diproses</small></div><div class="mini" style="flex:1"><b>19</b><small>Mutasi hari ini</small></div></div><div style="margin-top:14px"><b>Aktivitas Berjalan - 1 aktif</b><div class="otpBox"><div style="display:flex;justify-content:space-between"><span>Telegram</span><span style="color:#5eead4;font-size:12px">Kode diterima</span></div><div style="font-size:18px;font-weight:700;margin-top:6px">6285787956978</div><div class="otpBig">96966</div></div></div></div>
+<div class="card"><h3>Riwayat Pesanan</h3><div id="riwayatList"><div class="empty">Belum ada order.</div></div></div>
 </div>
 
+<!-- BANTUAN -->
 <div id="page-bantuan" class="hidden">
-<div class="card"><h3>Pusat Bantuan</h3><p>Findy - Asisten virtual NOKOSKILAT</p><div class="helpMsg"><b>Halo Kak, Saya Findy 👋</b><br>Tulis kendalanya, misalnya stok kosong, OTP belum masuk, cara top up, atau harga WA Indonesia.</div><div class="helpMsg"><b>WhatsApp Indonesia:</b><br>• Server 3 Pilihan 1 - Rp 3.150 • stok 4.884 • sukses 23%<br>• Server 1 Pilihan 2 - Rp 3.300 • stok 896 • sukses 23%</div><div><span class="chip">Stok kosong</span><span class="chip">OTP belum masuk</span><span class="chip">Cara top up</span><span class="chip">Harga WA</span></div><div style="display:flex;gap:8px;margin-top:14px"><input placeholder="Tulis kendala Anda..." id="chatInput"><button class="btnBlue" style="width:80px;margin:0" onclick="kirimChat()">Kirim</button></div><div id="chatOut"></div></div>
+<div class="card"><h3>Pusat Bantuan</h3><p>Findy - Asisten virtual</p><div class="helpMsg"><b>Halo Kak, Saya Findy 👋</b><br>Tulis kendalanya, misalnya stok kosong, OTP belum masuk, cara top up.</div><div style="display:flex;gap:8px;margin-top:14px"><input placeholder="Tulis kendala Anda..." id="chatInput"><button class="btnBlue" style="width:80px;margin:0" onclick="kirimChat()">Kirim</button></div><div id="chatOut"></div></div>
 </div>
 
+<!-- PROFIL -->
 <div id="page-profil" class="hidden">
-<div class="card"><h3>Profil Saya</h3><div style="display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px;background:#f1f5f9;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800">PC</div><div><b>peking cing</b><br><small style="color:#94a3b8">pekingcing@gmail.com • USER</small></div></div><div style="margin-top:14px;background:#1e293b;border-radius:12px;padding:12px"><b>🎁 Bonus Referral 5%</b><p style="font-size:12px">Ajak teman top up, bonus otomatis masuk tiap transaksi mereka.</p><div style="display:flex;gap:8px;margin-top:8px"><input value="DVZRY6XF" readonly><button class="btnBlue" style="width:110px;margin:0" onclick="alert('Link referral tersalin!')">Salin Link</button></div></div></div>
+<div class="card"><h3>Profil Saya</h3><div style="display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px;background:#f1f5f9;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800">PC</div><div><b>peking cing</b><br><small style="color:#94a3b8">USER • Bronze</small></div></div><div style="margin-top:14px;background:#1e293b;border-radius:12px;padding:12px"><b>🎁 Bonus Referral 5%</b><p style="font-size:12px">Ajak teman top up, bonus otomatis masuk.</p><div style="display:flex;gap:8px;margin-top:8px"><input value="DVZRY6XF" readonly><button class="btnBlue" style="width:110px;margin:0" onclick="alert('Link referral tersalin!')">Salin Link</button></div></div></div>
 </div>
 
 <div class="overlay" id="overlay" onclick="toggleDrawer(false)"></div>
 <div class="drawer" id="drawer">
-<div style="display:flex;justify-content:space-between;align-items:center"><div class="logo">NOKOSKILAT<span>VERIFIKASI TANPA RIBET</span></div><button onclick="toggleDrawer(false)" style="background:none;border:none;color:#fff;font-size:18px">✕</button></div>
-<div style="margin-top:14px;font-size:13px;color:#94a3b8">Saldo aktif<br><b style="color:#fff;font-size:18px">Rp 6.800</b></div>
-<h4>BELI OTP</h4><a href="#" onclick="go('home');toggleDrawer(false)"><img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"> Dashboard</a><a href="#" onclick="go('sms');toggleDrawer(false)" class="active"><img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"> SMS</a><a href="#" onclick="go('sms');toggleDrawer(false)"><img src="https://cdn-icons-png.flaticon.com/512/542/542638.png"> Email</a><a href="#" onclick="go('sms');toggleDrawer(false)"><img src="https://cdn-icons-png.flaticon.com/512/159/159832.png"> Sewa Nomor</a>
-<h4>TRANSAKSI</h4><a href="#" onclick="go('deposit');toggleDrawer(false)"><img src="https://cdn-icons-png.flaticon.com/512/992/992703.png"> Deposit Saldo</a><a href="#" onclick="go('riwayat');toggleDrawer(false)"><img src="https://cdn-icons-png.flaticon.com/512/992/992700.png"> Riwayat Order</a><a href="#" onclick="go('riwayat');toggleDrawer(false)"><img src="https://cdn-icons-png.flaticon.com/512/709/709496.png"> Riwayat Saldo</a>
-<h4>AKUN</h4><a href="#" onclick="go('profil');toggleDrawer(false)"><img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png"> Pengaturan</a><a href="#" onclick="go('profil');toggleDrawer(false)"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png"> Referral</a><a href="#" onclick="go('bantuan');toggleDrawer(false)"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828946.png"> Bantuan</a>
-<a href="#" style="color:#f87171;margin-top:10px">← Keluar</a>
+<div style="display:flex;justify-content:space-between;align-items:center"><div class="logo">NOKOS<span>VERIFIKASI TANPA RIBET</span></div><button onclick="toggleDrawer(false)" style="background:none;border:none;color:#fff;font-size:18px">✕</button></div>
+<div style="margin-top:14px;font-size:13px;color:#94a3b8">Saldo aktif<br><b style="color:#fff;font-size:18px">Rp <span class="saldoTxt">0</span></b></div>
+<h4>BELI OTP</h4><a href="#" onclick="go('home');toggleDrawer(false);return false"><img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"> Dashboard</a><a href="#" onclick="go('sms');toggleDrawer(false);return false" class="active"><img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"> SMS</a>
+<h4>TRANSAKSI</h4><a href="#" onclick="go('deposit');toggleDrawer(false);return false"><img src="https://cdn-icons-png.flaticon.com/512/992/992703.png"> Deposit Saldo</a><a href="#" onclick="go('riwayat');toggleDrawer(false);return false"><img src="https://cdn-icons-png.flaticon.com/512/992/992700.png"> Riwayat Order</a>
+<h4>AKUN</h4><a href="#" onclick="go('profil');toggleDrawer(false);return false"><img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png"> Pengaturan</a><a href="#" onclick="go('bantuan');toggleDrawer(false);return false"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828946.png"> Bantuan</a>
 </div>
 
 <nav class="nav">
@@ -135,14 +120,119 @@ select,input{width:100%;background:#0e1216;border:1px solid #334155;color:#fff;p
 </nav>
 
 <script>
-let harga=3150;
+// ========== SETTING - GANTI 3 INI PAKE PUNYA LU ==========
+const CONFIG = {
+  FIVE_SIM_API_KEY: "PASTE_API_KEY_5SIM_LU_DISINI", // dari 5sim.net
+  TELEGRAM_BOT_TOKEN: "PASTE_TOKEN_BOT_LU_DISINI", // dari @BotFather
+  TELEGRAM_ADMIN_CHAT_ID: "PASTE_ID_TELEGRAM_LU_DISINI", // dari @userinfobot
+  SUPABASE_URL: "PASTE_URL_SUPABASE_LU_DISINI", // opsional, kalo udah bikin
+  SUPABASE_KEY: "PASTE_KEY_SUPABASE_LU_DISINI",
+  KURS_USD_TO_IDR: 16500, // 1 USD = Rp 16.500, update kalo naik
+  MARKUP_PERSEN: 150, // lu jual 150% lebih mahal dari modal 5sim = untung 150%
+};
+// ==========================================================
+
+let saldo = 0;
+let appTerpilih = 'whatsapp';
+let hargaModalUSD = 0;
+let hargaJualIDR = 0;
+let currentOrderId = null;
+
 function go(p){['home','sms','deposit','riwayat','bantuan','profil'].forEach(x=>{let e=document.getElementById('page-'+x); if(e) e.classList.toggle('hidden',x!==p)}); document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active')); let m={home:'n-home',sms:'n-sms',deposit:'n-deposit',riwayat:'n-riwayat',profil:'n-profil',bantuan:'n-profil'}; if(m[p]) document.getElementById(m[p]).classList.add('active'); window.scrollTo(0,0)}
 function toggleDrawer(o){document.getElementById('drawer').classList.toggle('open',o); document.getElementById('overlay').classList.toggle('show',o)}
-function pickApp(el){document.querySelectorAll('.app').forEach(a=>a.classList.remove('active')); el.classList.add('active')}
-function pickServer(el,h,name){document.querySelectorAll('.server').forEach(s=>s.classList.remove('active')); el.classList.add('active'); harga=h; document.getElementById('hargaTampil').innerText='Rp '+h.toLocaleString('id-ID'); document.getElementById('serverName').innerText=name; document.getElementById('serverTampil').innerText=name}
-function pickNom(el,v){document.querySelectorAll('.nom').forEach(n=>n.classList.remove('active')); el.classList.add('active'); document.getElementById('totalBayar').innerText='Rp '+v.toLocaleString('id-ID')}
-function beliNomor(){alert('Berhasil! Nomor berhasil dipesan. Nomor & OTP akan muncul di Riwayat. (Demo - sambungkan ke API supplier untuk real)'); go('riwayat')}
-function kirimChat(){let v=document.getElementById('chatInput').value; if(!v) return; document.getElementById('chatOut').innerHTML+='<div class="helpMsg"><b>Kamu:</b><br>'+v+'</div><div class="helpMsg"><b>Findy:</b><br>Siap kak, untuk "'+v+'" coba ganti ke Server lain atau hubungi admin WA 0857-2201-3737.</div>'; document.getElementById('chatInput').value=''}
+function pickApp(el,app){document.querySelectorAll('.app').forEach(a=>a.classList.remove('active')); el.classList.add('active'); appTerpilih=app; cekHarga5sim()}
+function pickServer(el){document.querySelectorAll('.server').forEach(s=>s.classList.remove('active')); el.classList.add('active')}
+function pickNom(el,v){document.querySelectorAll('.nom').forEach(n=>n.classList.remove('active')); el.classList.add('active'); document.getElementById('totalBayar').innerText='Rp '+v.toLocaleString('id-ID'); document.getElementById('nomTransfer').value=v}
+
+// Kirim notif ke Telegram admin (lu)
+async function kirimNotifTelegram(pesan){
+  if(CONFIG.TELEGRAM_BOT_TOKEN.includes('PASTE')){ console.log('Notif (demo, token belum diisi):',pesan); return; }
+  try{
+    await fetch(`https://api.telegram.org/bot${CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ chat_id: CONFIG.TELEGRAM_ADMIN_CHAT_ID, text: pesan, parse_mode:'HTML' })
+    });
+  }catch(e){ console.log('Notif gagal',e) }
+}
+
+// Cek harga REAL dari 5sim
+async function cekHarga5sim(){
+  let negara = document.getElementById('negara').value;
+  let label = document.getElementById('appLabel');
+  label.innerText = appTerpilih.toUpperCase() + ' - ' + negara.toUpperCase();
+  if(CONFIG.FIVE_SIM_API_KEY.includes('PASTE')){
+    // MODE DEMO kalo API Key belum diisi - biar lu bisa liat tampilannya
+    let demoHarga = { whatsapp: 0.12, telegram: 0.08, facebook: 0.10, tiktok: 0.06, google: 0.09, instagram: 0.11 }[appTerpilih] || 0.10;
+    hargaModalUSD = demoHarga;
+    updateHargaUI(true);
+    document.getElementById('hargaServer1').innerText = 'Rp ' + Math.round(demoHarga*CONFIG.KURS_USD_TO_IDR*2.5).toLocaleString('id-ID') + ' (Demo - isi API Key buat harga real)';
+    return;
+  }
+  try{
+    document.getElementById('hargaTampil').innerText = 'Loading...';
+    let res = await fetch(`https://5sim.net/v1/guest/prices?country=${negara}&product=${appTerpilih}`, { headers:{ 'Authorization':'Bearer '+CONFIG.FIVE_SIM_API_KEY, 'Accept':'application/json' }});
+    let data = await res.json();
+    // ambil harga termurah dari operator
+    let prices = Object.values(data[negara]?.[appTerpilih] || {});
+    hargaModalUSD = prices.length ? Math.min(...prices.map(p=>p.cost)) : 0.12;
+    updateHargaUI(false);
+    document.getElementById('radarText').innerText = '5sim Online - Stok ready';
+  }catch(e){
+    document.getElementById('hargaTampil').innerText = 'Gagal load, cek API Key';
+  }
+}
+function updateHargaUI(isDemo){
+  let modalIDR = Math.round(hargaModalUSD * CONFIG.KURS_USD_TO_IDR);
+  hargaJualIDR = Math.round(modalIDR * (1 + CONFIG.MARKUP_PERSEN/100));
+  // minimal jual Rp 3.000 biar gak rugi fee
+  if(hargaJualIDR < 3000) hargaJualIDR = 3000;
+  document.getElementById('hargaModal').innerText = '$' + hargaModalUSD + ' = Rp ' + modalIDR.toLocaleString('id-ID') + (isDemo ? ' (Demo)' : ' (Real 5sim)');
+  document.getElementById('hargaTampil').innerText = 'Rp ' + hargaJualIDR.toLocaleString('id-ID');
+  document.getElementById('untungLabel').innerText = 'Rp ' + (hargaJualIDR - modalIDR).toLocaleString('id-ID');
+}
+
+// Beli nomor REAL dari 5sim
+async function beliNomorReal(){
+  if(CONFIG.FIVE_SIM_API_KEY.includes('PASTE')){
+    alert('DEMO MODE: Ini masih demo karena API Key 5sim belum lu isi.\n\nCara aktifin:\n1. Daftar 5sim.net\n2. Top up $5\n3. Copy API Key\n4. Paste di bagian CONFIG paling atas kode ini\n\nSetelah itu, nomor ASLI bakal keluar!');
+    // Simulasi demo biar lu liat tampilannya
+    let nomorDemo = '62812' + Math.floor(1000000 + Math.random()*9000000);
+    document.getElementById('hasilBeli').innerHTML = `<div class="otpBox"><div style="display:flex;justify-content:space-between"><span>Nomor Demo (Isi API Key buat nomor real)</span><span style="color:#5eead4">MENUNGGU OTP</span></div><div style="font-size:18px;font-weight:700;margin-top:8px">${nomorDemo}</div><div class="otpBig">------</div><p>OTP akan muncul di sini otomatis kalo API Key udah diisi.</p><button class="btnBlue" onclick="alert('OTP demo: 123456')">Cek OTP (Demo)</button></div>`;
+    return;
+  }
+  let negara = document.getElementById('negara').value;
+  document.getElementById('btnBeli').innerText = 'Lagi beli ke 5sim...';
+  try{
+    let res = await fetch(`https://5sim.net/v1/user/buy/activation/${negara}/any/${appTerpilih}`, { headers:{ 'Authorization':'Bearer '+CONFIG.FIVE_SIM_API_KEY }});
+    let data = await res.json();
+    currentOrderId = data.id;
+    document.getElementById('hasilBeli').innerHTML = `<div class="otpBox"><div>Nomor Asli dari 5sim:</div><div style="font-size:18px;font-weight:700;margin-top:8px">${data.phone}</div><div class="otpBig" id="otpTampil">Menunggu OTP...</div><button class="btnBlue" onclick="cekOTPReal()">Cek OTP Sekarang</button></div>`;
+    kirimNotifTelegram(`🔥 <b>ORDER BARU!</b>\nUser: pekingcing\nApp: ${appTerpilih}\nNegara: ${negara}\nNomor: ${data.phone}\nHarga Jual: Rp ${hargaJualIDR}\nModal 5sim: $${hargaModalUSD}`);
+    // auto cek OTP tiap 10 detik
+    setInterval(cekOTPReal, 10000);
+  }catch(e){ alert('Gagal beli, cek saldo 5sim lu! Saldo 5sim lu mungkin habis.'); }
+  document.getElementById('btnBeli').innerText = 'Beli Nomor Sekarang →';
+}
+async function cekOTPReal(){
+  if(!currentOrderId) return;
+  try{
+    let res = await fetch(`https://5sim.net/v1/user/check/${currentOrderId}`, { headers:{ 'Authorization':'Bearer '+CONFIG.FIVE_SIM_API_KEY }});
+    let data = await res.json();
+    if(data.sms && data.sms[0]){
+      document.getElementById('otpTampil').innerText = data.sms[0].code;
+      kirimNotifTelegram(`✅ <b>OTP MASUK!</b>\nNomor: ${data.phone}\nKode: ${data.sms[0].code}`);
+    }
+  }catch(e){}
+}
+function kirimDeposit(){
+  let nominal = document.getElementById('nomTransfer').value;
+  alert('Bukti deposit Rp ' + Number(nominal).toLocaleString('id-ID') + ' terkirim!\nAdmin bakal cek GoPay & isi saldo lu.\nAdmin juga dapet notif di Telegram!');
+  kirimNotifTelegram(`💰 <b>DEPOSIT MASUK!</b>\nUser: pekingcing\nNominal: Rp ${Number(nominal).toLocaleString('id-ID')}\nMetode: GoPay 08968460880\nCek GoPay lu sekarang!`);
+}
+function kirimChat(){let v=document.getElementById('chatInput').value; if(!v) return; document.getElementById('chatOut').innerHTML+='<div class="helpMsg"><b>Kamu:</b><br>'+v+'</div><div class="helpMsg"><b>Findy:</b><br>Siap kak, untuk "'+v+'" coba ganti ke Server lain atau hubungi admin. OTP biasanya masuk 5-30 detik.</div>'; document.getElementById('chatInput').value='';}
+
+// Load awal
+cekHarga5sim();
 </script>
 </body>
 </html>
